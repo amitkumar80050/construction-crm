@@ -29,7 +29,7 @@ const ManagerLeads = () => {
       ]);
       setLeads(leadsRes.data?.data || []);
       setTeams(teamsRes.data?.data || []);
-      setMembers((membersRes.data?.data || []).filter((member) => ['telecaller', 'sales executer'].includes(member.role)));
+      setMembers((membersRes.data?.data || []).filter((member) => ['telecaller', 'Sales Executive'].includes(member.role)));
       if (!selectedTeamId && !teamId && teamsRes.data?.data?.[0]?._id) {
         setSelectedTeamId(teamsRes.data.data[0]._id);
       }
@@ -97,7 +97,7 @@ const ManagerLeads = () => {
             <option value="">Choose a team member</option>
             {members.filter((member) => {
               const onLeadTeam = (member.teamIds || []).some((id) => String(id?._id || id) === String(assigningLead.team?._id || assigningLead.team)) || !assigningLead.team;
-              const stageAllowsAssignment = member.role !== 'sales executer' || assigningLead.pipelineStage === 'SITE_VISIT_PLANNED';
+              const stageAllowsAssignment = member.role !== 'Sales Executive' || assigningLead.pipelineStage === 'SITE_VISIT_PLANNED';
               return onLeadTeam && stageAllowsAssignment;
             }).map((member) => (
               <option key={member._id} value={member._id}>{member.name} · {member.role}</option>

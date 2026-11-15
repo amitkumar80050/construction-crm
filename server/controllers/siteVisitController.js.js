@@ -10,7 +10,7 @@ const SiteVisitMedia = require('../models/SiteVisitMedia');
 const getAllVisits = async (req, res) => {
   try {
     let filter = {};
-    if (req.user.role === 'sales executer') {
+    if (req.user.role === 'Sales Executive') {
       filter.assignedTo = req.user.id;
     } else if (req.user.role === 'manager') {
       const teamUserIds = await User.find({

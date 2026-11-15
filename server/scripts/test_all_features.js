@@ -62,7 +62,7 @@ async function runTests() {
       { name: 'Test Admin', email: 'e2e_admin@testcrm.com', password: 'Password123!', role: 'admin', phone: '9000000001' },
       { name: 'Test Manager', email: 'e2e_manager@testcrm.com', password: 'Password123!', role: 'manager', phone: '9000000002' },
       { name: 'Test Telecaller', email: 'e2e_telecaller@testcrm.com', password: 'Password123!', role: 'telecaller', phone: '9000000003' },
-      { name: 'Test Sales Exec', email: 'e2e_sales@testcrm.com', password: 'Password123!', role: 'sales executer', phone: '9000000004' },
+      { name: 'Test Sales Exec', email: 'e2e_sales@testcrm.com', password: 'Password123!', role: 'Sales Executive', phone: '9000000004' },
     ];
 
     const tokens = {};
@@ -109,7 +109,7 @@ async function runTests() {
 
     // Assign team to telecaller and sales exec
     await User.updateMany(
-      { _id: { $in: [userDocs['manager']._id, userDocs['telecaller']._id, userDocs['sales executer']._id] } },
+      { _id: { $in: [userDocs['manager']._id, userDocs['telecaller']._id, userDocs['Sales Executive']._id] } },
       { $addToSet: { teamIds: team._id } }
     );
     recordTest('Module 2: Team Management', 'Team Creation & Member Association', !!team);
@@ -306,7 +306,7 @@ async function runTests() {
       },
       body: JSON.stringify({
         leadId: testLead._id,
-        executiveId: userDocs['sales executer']._id,
+        executiveId: userDocs['Sales Executive']._id,
         scheduledAt: new Date(Date.now() + 86400000).toISOString(),
         address: 'Sector 62, Metro Station Road, Noida, UP',
         priority: 'HIGH',
@@ -320,7 +320,7 @@ async function runTests() {
 
     // Sales Exec views "My Visits"
     const myVisitsRes = await fetch(`${BASE_URL}/site-visits/my`, {
-      headers: { Authorization: `Bearer ${tokens['sales executer']}` },
+      headers: { Authorization: `Bearer ${tokens['Sales Executive']}` },
     });
     const myVisitsData = await myVisitsRes.json();
     const foundMyVisit = myVisitsData.data?.some((v) => String(v._id) === String(visitId));
@@ -359,7 +359,7 @@ async function runTests() {
         method: 'POST',
         headers: {
           'Content-Type': `multipart/form-data; boundary=${boundary}`,
-          Authorization: `Bearer ${tokens['sales executer']}`,
+          Authorization: `Bearer ${tokens['Sales Executive']}`,
         },
         body: payload,
       });
@@ -375,7 +375,7 @@ async function runTests() {
       // Test "Not Done" reporting on another visit
       const secondVisit = await SiteVisit.create({
         lead: testLead._id,
-        assignedTo: userDocs['sales executer']._id,
+        assignedTo: userDocs['Sales Executive']._id,
         scheduledAt: new Date(),
         address: 'Sector 18, Noida',
         priority: 'MEDIUM',
@@ -387,7 +387,7 @@ async function runTests() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${tokens['sales executer']}`,
+          Authorization: `Bearer ${tokens['Sales Executive']}`,
         },
         body: JSON.stringify({
           notDoneReason: 'leadunavailable / Not at site',
@@ -411,7 +411,7 @@ async function runTests() {
     console.log('\n--- Testing Module 9: In-App System Notifications ---');
     // Check Sales Exec notifications (should have received site visit assigned alert)
     const notifsRes = await fetch(`${BASE_URL}/notifications`, {
-      headers: { Authorization: `Bearer ${tokens['sales executer']}` },
+      headers: { Authorization: `Bearer ${tokens['Sales Executive']}` },
     });
     const notifsData = await notifsRes.json();
     const hasAssignedNotif = notifsData.data?.some((n) => n.type === 'site_visit_assigned');
@@ -422,7 +422,7 @@ async function runTests() {
       // Mark as read
       const markReadRes = await fetch(`${BASE_URL}/notifications/${firstNotif._id}/read`, {
         method: 'PUT',
-        headers: { Authorization: `Bearer ${tokens['sales executer']}` },
+        headers: { Authorization: `Bearer ${tokens['Sales Executive']}` },
       });
       const markReadData = await markReadRes.json();
       recordTest('Module 9: In-App Notifications', 'Mark Single Notification Read', markReadData.data?.isRead === true);
@@ -430,7 +430,7 @@ async function runTests() {
       // Mark all as read
       const markAllRes = await fetch(`${BASE_URL}/notifications/read-all`, {
         method: 'PUT',
-        headers: { Authorization: `Bearer ${tokens['sales executer']}` },
+        headers: { Authorization: `Bearer ${tokens['Sales Executive']}` },
       });
       recordTest('Module 9: In-App Notifications', 'Mark All Notifications Read', markAllRes.status === 200);
     }

@@ -30,7 +30,7 @@ test('a manager may manage a telecaller in their own team', async () => {
 test('a manager cannot manage a user from another team', async () => {
   const result = await authorize(
     { id: 'manager-1', role: 'manager', teamIds: ['team-a'] },
-    { _id: 'user-1', role: 'sales executer', teamIds: ['team-b'] },
+    { _id: 'user-1', role: 'Sales Executive', teamIds: ['team-b'] },
   );
   assert.equal(result.nextCalled, false);
   assert.equal(result.res.statusCode, 403);

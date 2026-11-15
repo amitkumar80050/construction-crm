@@ -22,7 +22,7 @@ const LeadStageModal = ({ lead, onClose, onUpdated }) => {
       admin: STAGES,
       manager: STAGES,
       telecaller: ['NEW', 'CONNECTED', 'INTERESTED', 'FOLLOW_UP', 'SITE_VISIT_PLANNED'],
-      'sales executer': ['SITE_VISIT_PLANNED', 'SITE_VISIT_DONE'],
+      'Sales Executive': ['SITE_VISIT_PLANNED', 'SITE_VISIT_DONE'],
     };
     return roleMap[user?.role] || STAGES;
   }, [user?.role]);
@@ -176,8 +176,8 @@ const LeadStageModal = ({ lead, onClose, onUpdated }) => {
               {currentStage === 'SITE_VISIT_PLANNED'
                 ? 'Telecallers cannot advance past Site Visit Planned. Your Team Manager must assign a Sales Executive to conduct the field inspection.'
                 : currentStage === 'SITE_VISIT_DONE'
-                ? 'The site visit has been completed by field execution. The Team Manager or Admin may now prepare the formal Quotation.'
-                : 'No further automated stage transitions are permitted for your role.'}
+                  ? 'The site visit has been completed by field execution. The Team Manager or Admin may now prepare the formal Quotation.'
+                  : 'No further automated stage transitions are permitted for your role.'}
             </p>
             <button
               type="button"

@@ -208,7 +208,7 @@ const TeamManagement = () => {
             <div style={{ display: 'flex', gap: '8px', marginBottom: '16px' }}>
               <select style={{ ...inputStyle, flex: 1 }} value={addMemberId} onChange={(e) => setAddMemberId(e.target.value)}>
                 <option value="">Add user...</option>
-                {users.filter((u) => ['telecaller', 'sales executer'].includes(u.role) && !manageTeam.members.some((m) => m._id === u._id)).map((u) => (
+                {users.filter((u) => ['telecaller', 'Sales Executive'].includes(u.role) && !manageTeam.members.some((m) => m._id === u._id)).map((u) => (
                   <option key={u._id} value={u._id}>{u.name}</option>
                 ))}
               </select>

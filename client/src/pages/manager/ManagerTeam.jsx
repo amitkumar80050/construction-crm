@@ -27,9 +27,9 @@ const formatRoleBadge = (role) => {
   switch (role) {
     case 'telecaller':
       return { label: 'Telecaller', bg: '#dbeafe', color: '#1d4ed8', border: '#bfdbfe', icon: FaHeadset };
-    case 'sales executer':
+    case 'Sales Executive':
     case 'sales executive':
-      return { label: 'Sales Executer', bg: '#dcfce7', color: '#15803d', border: '#bbf7d0', icon: FaBriefcase };
+      return { label: 'Sales Executive', bg: '#dcfce7', color: '#15803d', border: '#bbf7d0', icon: FaBriefcase };
     case 'manager':
       return { label: 'Manager / Lead', bg: '#f3e8ff', color: '#7e22ce', border: '#d8b4fe', icon: FaCrown };
     case 'admin':
@@ -118,7 +118,7 @@ const ManagerTeam = () => {
     [members]
   );
   const salesExecCount = useMemo(
-    () => members.filter((m) => m.role === 'sales executer' || m.role === 'sales executive').length,
+    () => members.filter((m) => m.role === 'Sales Executive' || m.role === 'sales executive').length,
     [members]
   );
   const activeCount = useMemo(
@@ -159,8 +159,8 @@ const ManagerTeam = () => {
 
     // Role filter
     if (roleFilter !== 'ALL') {
-      if (roleFilter === 'sales executer') {
-        result = result.filter((m) => m.role === 'sales executer' || m.role === 'sales executive');
+      if (roleFilter === 'Sales Executive') {
+        result = result.filter((m) => m.role === 'Sales Executive' || m.role === 'sales executive');
       } else {
         result = result.filter((m) => m.role === roleFilter);
       }
@@ -266,16 +266,16 @@ const ManagerTeam = () => {
 
         {/* Sales Executives */}
         <div
-          className={`mt-kpi-card ${roleFilter === 'sales executer' ? 'active' : ''}`}
-          onClick={() => { resetFilters(); setRoleFilter('sales executer'); }}
-          title="Click to filter Sales Executers"
+          className={`mt-kpi-card ${roleFilter === 'Sales Executive' ? 'active' : ''}`}
+          onClick={() => { resetFilters(); setRoleFilter('Sales Executive'); }}
+          title="Click to filter Sales Executives"
         >
           <div className="mt-kpi-icon" style={{ background: '#dcfce7', color: '#15803d' }}>
             <FaBriefcase />
           </div>
           <div>
             <div className="mt-kpi-val">{salesExecCount}</div>
-            <div className="mt-kpi-label">Sales Executers</div>
+            <div className="mt-kpi-label">Sales Executives</div>
             <div className="mt-kpi-sub">Site Visits & Field Ops</div>
           </div>
         </div>
@@ -358,7 +358,7 @@ const ManagerTeam = () => {
             {[
               { key: 'ALL', label: `All Members (${members.length})` },
               { key: 'telecaller', label: `Telecallers (${telecallerCount})` },
-              { key: 'sales executer', label: `Sales Executers (${salesExecCount})` },
+              { key: 'Sales Executive', label: `Sales Executives (${salesExecCount})` },
             ].map((tab) => (
               <button
                 key={tab.key}

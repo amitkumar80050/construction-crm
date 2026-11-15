@@ -27,7 +27,7 @@ const allowedOrigins = [process.env.Lead_URL || 'http://localhost:3000'];
 if (process.env.NODE_ENV !== 'production') {
   allowedOrigins.push('http://localhost:3000', 'http://localhost:5173');
 }
-app.use(cors({ origin: allowedOrigins }));
+app.use(cors({ origin: allowedOrigins, credentials: true }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan('dev'));
@@ -79,6 +79,8 @@ mountRoute('/api/import', './routes/importRoutes');
 mountRoute('/api/export', './routes/exportRoutes');
 mountRoute('/api/settings', './routes/settingsRoutes');
 mountRoute('/api/vapi', './routes/vapiRoutes');
+mountRoute('/api/developer-credit', './routes/developerCreditRoutes');
+mountRoute('/api/v1/developer-credit', './routes/developerCreditRoutes');
 
 // 404 handler — must come AFTER all real routes are mounted
 app.use((req, res) => {

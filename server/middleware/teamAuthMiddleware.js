@@ -1,5 +1,5 @@
 const User = require('../models/User');
-const manageableRoles = ['telecaller', 'sales executer'];
+const manageableRoles = ['telecaller', 'Sales Executive'];
 
 const createCanManageUser = (UserModel) => async (req, res, next) => {
   if (req.user.role === 'admin') return next();

@@ -56,7 +56,7 @@ const LeadForm = ({
       if (visibleTeams.length > 0 && !formData.teamId) {
         setFormData((prev) => ({ ...prev, teamId: defaultTeamId || visibleTeams[0]._id }));
       }
-    }).catch(() => {});
+    }).catch(() => { });
   }, [externalTeams, user, defaultTeamId]);
 
   // Load team members when teamId changes
@@ -71,9 +71,9 @@ const LeadForm = ({
       const allMembers = teamData.members || [];
       // Filter to active members belonging to this respective team, prioritizing telecallers and sales executives
       const assignable = allMembers
-        .filter((m) => m.isActive !== false && ['telecaller', 'sales executer', 'sales executive', 'manager', 'user'].includes(m.role))
+        .filter((m) => m.isActive !== false && ['telecaller', 'Sales Executive', 'sales executive', 'manager', 'user'].includes(m.role))
         .sort((a, b) => {
-          const priority = { telecaller: 1, 'sales executer': 2, 'sales executive': 2, manager: 3, user: 4 };
+          const priority = { telecaller: 1, 'Sales Executive': 2, 'sales executive': 2, manager: 3, user: 4 };
           return (priority[a.role] || 99) - (priority[b.role] || 99);
         });
       setTeamMembers(assignable);
@@ -388,13 +388,13 @@ const LeadForm = ({
                   <option value="">-- Unassigned (Available in Pool) --</option>
                   {teamMembers.map((m) => {
                     const roleLabel =
-                      m.role === 'sales executer' || m.role === 'sales executive'
+                      m.role === 'Sales Executive' || m.role === 'sales executive'
                         ? 'Sales Executive'
                         : m.role === 'telecaller'
-                        ? 'Telecaller'
-                        : m.role === 'manager'
-                        ? 'Manager / Lead'
-                        : m.role;
+                          ? 'Telecaller'
+                          : m.role === 'manager'
+                            ? 'Manager / Lead'
+                            : m.role;
                     return (
                       <option key={m._id} value={m._id}>
                         {m.name} ({roleLabel})

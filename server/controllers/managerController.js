@@ -158,7 +158,7 @@ const assignVisit = async (req, res) => {
     if (!leadId || !executiveId || !scheduledAt || !address?.trim() || !priority || !notes?.trim()) return res.status(400).json({ success: false, message: 'All site visit fields are required' });
     if (new Date(scheduledAt) <= new Date()) return res.status(400).json({ success: false, message: 'Site visit date cannot be in the past' });
     const executive = await ensureTeamUser(req, executiveId);
-    if (executive.role !== 'sales executer') return res.status(400).json({ success: false, message: 'Site visits can only be assigned to Sales Executives' });
+    if (executive.role !== 'Sales Executive') return res.status(400).json({ success: false, message: 'Site visits can only be assigned to Sales Executives' });
     const ids = await teamUserIds(req);
     const lead = await Lead.findOne({
       _id: leadId,

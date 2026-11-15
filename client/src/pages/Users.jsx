@@ -2,13 +2,13 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { toast } from 'react-toastify';
 import {
   FaUserPlus, FaSearch, FaEdit, FaTrash, FaUndo, FaKey,
-  FaUserShield, FaShieldAlt, FaSort, FaSortUp, FaSortDown, FaBan,FaLink
+  FaUserShield, FaShieldAlt, FaSort, FaSortUp, FaSortDown, FaBan, FaLink
 } from 'react-icons/fa';
 import userService from '../services/userService';
 import teamService from '../services/teamService';
 import { useAuth } from '../hooks/useAuth';
 
-const ROLES = ['admin', 'manager', 'telecaller','sales executer'];
+const ROLES = ['admin', 'manager', 'telecaller', 'Sales Executive'];
 const PERMISSIONS = [
   'manage_leads', 'manage_remarks', 'manage_stages',
   'manage_reminders', 'manage_users', 'view_analytics',
@@ -232,28 +232,28 @@ const Users = () => {
   };
 
   // --- Create ---
-const handleCreateUser = async () => {
-  if (!createForm.name.trim() || !createForm.email.trim() || !createForm.password || !createForm.phone.trim()) {
-    toast.error('Please fill in all required fields');
-    return;
-  }
-  setCreating(true);
-  try {
-    const res = await userService.createUser(createForm);
-    const { data, message } = res.data;
-    toast.success(message);
-    setShowCreateModal(false);
-    setCreateForm(emptyCreateForm);
-    fetchUsers();
+  const handleCreateUser = async () => {
+    if (!createForm.name.trim() || !createForm.email.trim() || !createForm.password || !createForm.phone.trim()) {
+      toast.error('Please fill in all required fields');
+      return;
+    }
+    setCreating(true);
+    try {
+      const res = await userService.createUser(createForm);
+      const { data, message } = res.data;
+      toast.success(message);
+      setShowCreateModal(false);
+      setCreateForm(emptyCreateForm);
+      fetchUsers();
 
-    // Open the verification screen immediately, right inside this page
-    setVerificationModal({ userId: data.userId, email: data.email });
-  } catch (error) {
-    toast.error(error?.response?.data?.message || 'Unable to create user');
-  } finally {
-    setCreating(false);
-  }
-};
+      // Open the verification screen immediately, right inside this page
+      setVerificationModal({ userId: data.userId, email: data.email });
+    } catch (error) {
+      toast.error(error?.response?.data?.message || 'Unable to create user');
+    } finally {
+      setCreating(false);
+    }
+  };
 
   // --- Edit ---
   const openEdit = (user) => {
@@ -488,20 +488,20 @@ const handleCreateUser = async () => {
                         {userTeams.length ? userTeams.join(', ') : 'No team'}
                       </td>
                       <td style={{ padding: '14px' }}>
-                      {u.isDeleted ? (
-                        <span style={{ padding: '4px 12px', borderRadius: '20px', fontSize: '12px', background: '#f1f5f9', color: '#64748b' }}>Deleted</span>
-                      ) : u.status === 'PENDING_VERIFICATION' ? (
+                        {u.isDeleted ? (
+                          <span style={{ padding: '4px 12px', borderRadius: '20px', fontSize: '12px', background: '#f1f5f9', color: '#64748b' }}>Deleted</span>
+                        ) : u.status === 'PENDING_VERIFICATION' ? (
                           <span style={{ padding: '4px 12px', borderRadius: '20px', fontSize: '12px', background: '#fef3c7', color: '#d97706' }}>Pending Verification</span>
-                        ) :(
-                        <span style={{
-                          padding: '4px 12px', borderRadius: '20px', fontSize: '12px',
-                          background: u.isActive ? '#dcfce7' : '#fee2e2',
-                          color: u.isActive ? '#22c55e' : '#dc2626'
-                        }}>
-                          {u.isActive ? 'Active' : 'Inactive'}
-                        </span>
-                      )}
-                    </td>
+                        ) : (
+                          <span style={{
+                            padding: '4px 12px', borderRadius: '20px', fontSize: '12px',
+                            background: u.isActive ? '#dcfce7' : '#fee2e2',
+                            color: u.isActive ? '#22c55e' : '#dc2626'
+                          }}>
+                            {u.isActive ? 'Active' : 'Inactive'}
+                          </span>
+                        )}
+                      </td>
                       <td style={{ padding: '14px' }}>
                         <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                           {u.isDeleted ? (
@@ -559,7 +559,7 @@ const handleCreateUser = async () => {
         </div>
       )}
 
-      
+
 
       {/* Create User Modal */}
       {showCreateModal && (

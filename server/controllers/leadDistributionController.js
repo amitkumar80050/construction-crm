@@ -31,7 +31,7 @@ const distributeLeads = async (req, res) => {
       if (roleFilter) {
         teamQuery.role = roleFilter;
       } else {
-        teamQuery.role = { $in: ['telecaller', 'sales executer', 'user'] };
+        teamQuery.role = { $in: ['telecaller', 'Sales Executive', 'user'] };
       }
 
       targetUsers = await User.find(teamQuery).select('name email role');
@@ -41,7 +41,7 @@ const distributeLeads = async (req, res) => {
         targetUsers = await User.find({ role: roleFilter, isActive: true }).select('name email role');
       }
       if (targetUsers.length === 0) {
-        targetUsers = await User.find({ role: { $in: ['telecaller', 'sales executer', 'user'] }, isActive: true }).select('name email role');
+        targetUsers = await User.find({ role: { $in: ['telecaller', 'Sales Executive', 'user'] }, isActive: true }).select('name email role');
       }
     }
 
@@ -96,7 +96,7 @@ const distributeLeads = async (req, res) => {
     let notificationService;
     try {
       notificationService = require('../services/notificationService');
-    } catch (_) {}
+    } catch (_) { }
 
     for (let i = 0; i < leadsToDistribute.length; i++) {
       const lead = leadsToDistribute[i];
@@ -111,7 +111,7 @@ const distributeLeads = async (req, res) => {
       if (notificationService?.sendLeadAssignmentEmail) {
         try {
           await notificationService.sendLeadAssignmentEmail(targetUser, lead);
-        } catch (_) {}
+        } catch (_) { }
       }
 
       await Activity.create({

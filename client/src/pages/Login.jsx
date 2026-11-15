@@ -50,9 +50,9 @@ const Login = () => {
       width: '100%'
     }}>
       <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-        <div style={{ fontSize: '32px', marginBottom: '4px' }}>🏗️</div>
+        <div style={{ fontSize: '32px', marginBottom: '4px' }}></div>
         <h1 style={{ fontSize: '24px', fontWeight: 700, color: '#0f172a', margin: 0 }}>
-          BuildTrack <span style={{ color: '#2563eb' }}>Pro</span> CRM
+          SUNGRID <span style={{ color: '#2563eb' }}>ENERGY</span> CRM
         </h1>
         <p style={{ color: '#64748b', fontSize: '13px', marginTop: '6px' }}>
           Enterprise Construction Multi-Role CRM & Field Operations

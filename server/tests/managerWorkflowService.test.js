@@ -8,7 +8,7 @@ const baseVisit = {
   priority: 'HIGH',
   notes: 'Customer requested a site inspection.',
   leadStage: 'SITE_VISIT_PLANNED',
-  executiveRole: 'sales executer',
+  executiveRole: 'Sales Executive',
   executiveTeamIds: ['team-a'],
   managerTeamIds: ['team-a'],
   now: new Date('2026-09-26T10:00:00.000Z'),

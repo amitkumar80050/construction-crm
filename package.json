@@ -1,7 +1,7 @@
 {
   "name": "construction-crm",
   "version": "1.0.0",
-  "description": "Construction CRM Application by amit kumar",
+  "description": "SUNGRID ENERGY CRM Application CREATED  by amit kumar",
   "main": "index.js",
   "scripts": {
     "start": "node server/server.js",

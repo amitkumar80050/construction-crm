@@ -53,7 +53,7 @@ async function distribute4LeadsPerTeam() {
         address: { street: 'Kanpur Road, Alambagh', city: 'Lucknow', state: 'UP', zipCode: '226005' },
         source: 'call',
         pipelineStage: 'SITE_VISIT_PLANNED',
-        roleTarget: 'sales executer',
+        roleTarget: 'Sales Executive',
         projectValue: 42000000,
         notes: 'Site visit scheduled to inspect plot layout and foundation piling.'
       },
@@ -65,7 +65,7 @@ async function distribute4LeadsPerTeam() {
         address: { street: 'Ring Road, Sector 14, Indira Nagar', city: 'Lucknow', state: 'UP', zipCode: '226016' },
         source: 'social_media',
         pipelineStage: 'SITE_VISIT_DONE',
-        roleTarget: 'sales executer',
+        roleTarget: 'Sales Executive',
         projectValue: 78000000,
         notes: 'Site inspection completed. Client requesting structural design blueprints.'
       }
@@ -105,7 +105,7 @@ async function distribute4LeadsPerTeam() {
         address: { street: 'Lakhimpur Highway, Vaidehi Nagar', city: 'Sitapur', state: 'UP', zipCode: '261001' },
         source: 'call',
         pipelineStage: 'SITE_VISIT_PLANNED',
-        roleTarget: 'sales executer',
+        roleTarget: 'Sales Executive',
         projectValue: 49000000,
         notes: 'Site visit booked for soil testing and boundary survey.'
       },
@@ -117,7 +117,7 @@ async function distribute4LeadsPerTeam() {
         address: { street: 'Bypass Road, Sarayan River Bank', city: 'Sitapur', state: 'UP', zipCode: '261001' },
         source: 'other',
         pipelineStage: 'QUOTATION',
-        roleTarget: 'sales executer',
+        roleTarget: 'Sales Executive',
         projectValue: 85000000,
         notes: 'Warehousing complex quotation shared and under financial review.'
       }
@@ -157,7 +157,7 @@ async function distribute4LeadsPerTeam() {
         address: { street: 'Outer Ring Road, Marathahalli', city: 'Bengaluru', state: 'KA', zipCode: '560037' },
         source: 'website',
         pipelineStage: 'SITE_VISIT_PLANNED',
-        roleTarget: 'sales executer',
+        roleTarget: 'Sales Executive',
         projectValue: 52000000,
         notes: 'Site visit scheduled with sales team for foundation review.'
       },
@@ -169,7 +169,7 @@ async function distribute4LeadsPerTeam() {
         address: { street: 'SG Highway, Bodakdev', city: 'Ahmedabad', state: 'GJ', zipCode: '380054' },
         source: 'call',
         pipelineStage: 'SITE_VISIT_DONE',
-        roleTarget: 'sales executer',
+        roleTarget: 'Sales Executive',
         projectValue: 95000000,
         notes: 'Site visit completed successfully. Client pleased with speed of execution.'
       }
@@ -189,11 +189,11 @@ async function distribute4LeadsPerTeam() {
 
   for (const team of teams) {
     console.log(`\n--- Processing Team: ${team.name} (Code: ${team.code}, ID: ${team._id}) ---`);
-    
+
     // Find team members
     const members = await User.find({ teamIds: team._id, isActive: true, isDeleted: { $ne: true } });
     const telecaller = members.find(m => m.role === 'telecaller') || members[0];
-    const salesExec = members.find(m => m.role === 'sales executer') || members[0];
+    const salesExec = members.find(m => m.role === 'Sales Executive') || members[0];
     const manager = members.find(m => m.role === 'manager') || members[0];
 
     console.log(`  Members: Telecaller: ${telecaller?.name}, Sales: ${salesExec?.name}, Manager: ${manager?.name}`);
@@ -252,7 +252,7 @@ async function distribute4LeadsPerTeam() {
     for (const leadData of leadsConfig) {
       count++;
       const assignedUser = leadData.roleTarget === 'telecaller' ? telecaller : salesExec;
-      
+
       let lead = await Lead.findOne({ phone: leadData.phone });
       if (!lead) {
         const leadId = await Lead.generateLeadId();

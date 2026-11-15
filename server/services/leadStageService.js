@@ -3,7 +3,7 @@ const PIPELINE = ['NEW', 'CONNECTED', 'INTERESTED', 'FOLLOW_UP', 'SITE_VISIT_PLA
 // Stages each role may move a lead into
 const ROLE_ALLOWED_STAGES = {
   telecaller: ['NEW', 'CONNECTED', 'INTERESTED', 'FOLLOW_UP', 'SITE_VISIT_PLANNED'],
-  'sales executer': ['SITE_VISIT_PLANNED', 'SITE_VISIT_DONE'],
+  'Sales Executive': ['SITE_VISIT_PLANNED', 'SITE_VISIT_DONE'],
   manager: PIPELINE,
   admin: PIPELINE,
 };

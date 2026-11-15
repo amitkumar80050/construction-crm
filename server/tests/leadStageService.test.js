@@ -36,7 +36,7 @@ test('telecaller can advance a lead to site visit planned', () => {
 
 test('sales executive cannot complete a visit through the stage endpoint', () => {
   const result = validateTransition({
-    role: 'sales executer',
+    role: 'Sales Executive',
     oldStage: 'SITE_VISIT_PLANNED',
     newStage: 'SITE_VISIT_DONE',
     notes: validNotes,

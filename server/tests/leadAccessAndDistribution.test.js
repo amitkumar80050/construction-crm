@@ -40,11 +40,11 @@ test('only managers and admins may reassign leads', () => {
   assert.equal(canReassignLead('admin'), true);
   assert.equal(canReassignLead('manager'), true);
   assert.equal(canReassignLead('telecaller'), false);
-  assert.equal(canReassignLead('sales executer'), false);
+  assert.equal(canReassignLead('Sales Executive'), false);
 });
 
 test('Sales Executives can only receive leads at Site Visit Planned', () => {
-  assert.equal(canAssignToRole('sales executer', 'SITE_VISIT_PLANNED'), true);
-  assert.equal(canAssignToRole('sales executer', 'NEW'), false);
+  assert.equal(canAssignToRole('Sales Executive', 'SITE_VISIT_PLANNED'), true);
+  assert.equal(canAssignToRole('Sales Executive', 'NEW'), false);
   assert.equal(canAssignToRole('telecaller', 'NEW'), true);
 });

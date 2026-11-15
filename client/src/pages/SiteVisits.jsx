@@ -113,7 +113,7 @@ const formatAddress = (addr) => {
         const state = addr.match(/state:\s*'([^']+)'/)?.[1] || '';
         const combined = [street, city, state].filter(Boolean).join(', ');
         if (combined) return combined;
-      } catch (e) {}
+      } catch (e) { }
     }
     return addr;
   }
@@ -218,7 +218,7 @@ const SiteVisits = () => {
                     setGpsAddressCache((prev) => ({ ...prev, [key]: res.displayName }));
                   }
                 })
-                .catch(() => {});
+                .catch(() => { });
             }
           }
         }
@@ -259,7 +259,7 @@ const SiteVisits = () => {
   });
   const [submittingSchedule, setSubmittingSchedule] = useState(false);
 
-  const isSalesExec = user?.role === 'sales executer' || user?.role === 'user';
+  const isSalesExec = user?.role === 'Sales Executive' || user?.role === 'user';
   const isManagerOrAdmin = user?.role === 'admin' || user?.role === 'manager';
 
   // Load visits
@@ -300,7 +300,7 @@ const SiteVisits = () => {
       ]);
       setLeadsList(leadsRes.data?.data || leadsRes.data || []);
       const usersData = usersRes.data?.data || usersRes.data || [];
-      const execs = usersData.filter((u) => u.role === 'sales executer' || u.role === 'manager' || u.role === 'admin');
+      const execs = usersData.filter((u) => u.role === 'Sales Executive' || u.role === 'manager' || u.role === 'admin');
       setExecutivesList(execs);
       if (execs.length > 0 && !scheduleForm.executiveId) {
         setScheduleForm((prev) => ({ ...prev, executiveId: execs[0]._id }));
@@ -919,9 +919,8 @@ const SiteVisits = () => {
                 key={v._id}
                 className="sv-visit-card"
                 style={{
-                  borderLeft: `4px solid ${
-                    v.priority === 'HIGH' ? '#ef4444' : v.priority === 'MEDIUM' ? '#f59e0b' : '#3b82f6'
-                  }`,
+                  borderLeft: `4px solid ${v.priority === 'HIGH' ? '#ef4444' : v.priority === 'MEDIUM' ? '#f59e0b' : '#3b82f6'
+                    }`,
                 }}
               >
                 {/* Card Header with Real Lead Name */}
@@ -962,9 +961,9 @@ const SiteVisits = () => {
                       <span>
                         {v.scheduledAt
                           ? new Date(v.scheduledAt).toLocaleString(undefined, {
-                              dateStyle: 'medium',
-                              timeStyle: 'short',
-                            })
+                            dateStyle: 'medium',
+                            timeStyle: 'short',
+                          })
                           : 'Not set'}
                       </span>
                     </div>
@@ -1214,11 +1213,11 @@ const SiteVisits = () => {
                       <span style={{ fontSize: '12.5px', color: '#475569' }}>
                         {v.scheduledAt
                           ? new Date(v.scheduledAt).toLocaleString(undefined, {
-                              month: 'short',
-                              day: 'numeric',
-                              hour: '2-digit',
-                              minute: '2-digit',
-                            })
+                            month: 'short',
+                            day: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          })
                           : '—'}
                       </span>
                     </td>

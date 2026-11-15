@@ -39,7 +39,7 @@ module.exports = mongoose.model('Team', teamSchema);
 teamIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Team' }],
 role: {
   type: String,
-  enum: ['admin', 'manager', 'telecaller', 'sales executer'],
+  enum: ['admin', 'manager', 'telecaller', 'Sales Executive'],
   default: 'telecaller',
 },
 ```
@@ -587,6 +587,6 @@ The controller tests cover duplicate check-in prevention, manager team scope, re
 
 ## 15) Team and role management implementation notes
 
-`User.role` is the authorization source of truth and uses `admin`, `manager`, `telecaller`, and `sales executer`. The legacy `Role` collection is not consulted by current middleware. Team membership uses `User.teamIds`; `Team.teamLead` identifies the single lead for each team, and create/update keeps that Manager linked to the team membership used by manager-scoped queries.
+`User.role` is the authorization source of truth and uses `admin`, `manager`, `telecaller`, and `Sales Executive`. The legacy `Role` collection is not consulted by current middleware. Team membership uses `User.teamIds`; `Team.teamLead` identifies the single lead for each team, and create/update keeps that Manager linked to the team membership used by manager-scoped queries.
 
 Admin team management supports create, edit, member assignment, and deletion only when empty. Managers can view and update basic information for their own Telecallers and Sales Executives, but cannot change roles, permissions, email, or team membership. The manager roster is available at `/manager/team`. Authorization and manager-link synchronization tests run with `npm test --prefix server`.

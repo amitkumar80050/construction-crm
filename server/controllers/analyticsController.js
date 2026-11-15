@@ -118,7 +118,7 @@ const getUserPerformance = async (req, res) => {
       }).select('_id');
       userFilter._id = { $in: teamUsers.map((u) => u._id) };
     } else {
-      // Telecaller / sales executer sees their own performance
+      // Telecaller / Sales Executive sees their own performance
       userFilter._id = req.user._id;
     }
 

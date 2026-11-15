@@ -8,7 +8,7 @@ const getTeamUserIds = async (teamIds) => (await User.find({ teamIds: { $in: tea
 
 const canAccesslead = async (Lead, req) => {
   if (req.user.role === 'admin') return true;
-  if (['telecaller', 'sales executer'].includes(req.user.role)) {
+  if (['telecaller', 'Sales Executive'].includes(req.user.role)) {
     return String(Lead.assignedTo?._id || Lead.assignedTo) === String(req.user.id);
   }
   if (req.user.role !== 'manager') return false;
@@ -26,7 +26,7 @@ const canAccesslead = async (Lead, req) => {
 const getLeads = async (req, res) => {
   try {
     const filters = [];
-    if (['telecaller', 'sales executer'].includes(req.user.role)) {
+    if (['telecaller', 'Sales Executive'].includes(req.user.role)) {
       filters.push({ assignedTo: req.user.id });
     } else if (req.user.role === 'manager') {
       const teamIds = req.user.teamIds || [];
@@ -284,7 +284,7 @@ const getLeadstats = async (req, res) => {
   try {
     const scope = req.user.role === 'admin'
       ? {}
-      : ['telecaller', 'sales executer'].includes(req.user.role)
+      : ['telecaller', 'Sales Executive'].includes(req.user.role)
         ? { assignedTo: req.user.id }
         : req.user.role === 'manager'
           ? { $or: [{ team: { $in: req.user.teamIds || [] } }, { assignedTo: { $in: await getTeamUserIds(req.user.teamIds || []) } }] }

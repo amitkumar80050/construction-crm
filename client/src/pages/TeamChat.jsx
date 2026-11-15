@@ -37,7 +37,7 @@ const formatRoleBadge = (role) => {
       return { label: 'Manager', bg: '#f3e8ff', color: '#7e22ce', icon: FaCrown };
     case 'telecaller':
       return { label: 'Telecaller', bg: '#dbeafe', color: '#1d4ed8', icon: FaHeadset };
-    case 'sales executer':
+    case 'Sales Executive':
     case 'sales executive':
       return { label: 'Sales Exec', bg: '#dcfce7', color: '#15803d', icon: FaBriefcase };
     case 'admin':
@@ -149,7 +149,7 @@ const TeamChat = () => {
           }
           return prev;
         });
-      } catch (e) {}
+      } catch (e) { }
     }, 3500);
 
     return () => clearInterval(interval);
@@ -552,7 +552,7 @@ const TeamChat = () => {
                 const currentUserId = String(user?._id || user?.id || '');
                 const senderId = String(m.sender?._id || m.sender || '');
                 const isMine = (currentUserId && senderId && currentUserId === senderId) ||
-                               (m.senderName && user?.name && m.senderName.trim().toLowerCase() === user.name.trim().toLowerCase());
+                  (m.senderName && user?.name && m.senderName.trim().toLowerCase() === user.name.trim().toLowerCase());
 
                 return (
                   <div

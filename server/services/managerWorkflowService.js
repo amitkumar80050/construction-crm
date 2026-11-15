@@ -15,7 +15,7 @@ const validateVisitAssignment = ({
   if (Number.isNaN(scheduledDate.getTime()) || scheduledDate <= now) return 'Site visit date must be in the future.';
   if (!['LOW', 'MEDIUM', 'HIGH'].includes(priority)) return 'Priority must be LOW, MEDIUM, or HIGH.';
   if (leadStage !== 'SITE_VISIT_PLANNED') return 'Lead must reach Site Visit Planned before scheduling a visit.';
-  if (executiveRole !== 'sales executer') return 'Site visits can only be assigned to Sales Executives.';
+  if (executiveRole !== 'Sales Executive') return 'Site visits can only be assigned to Sales Executives.';
   const sameTeam = executiveTeamIds.some((id) => managerTeamIds.some((teamId) => String(teamId) === String(id)));
   if (!isAdmin && !sameTeam) return 'Selected Sales Executive is not part of your team.';
   return null;

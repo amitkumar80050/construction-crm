@@ -15,15 +15,15 @@ const transporter = nodemailer.createTransport({
 const sendWelcomeEmail = async (email, name) => {
   try {
     await transporter.sendMail({
-      from: `"Construction CRM" <himanshu.prpwebs@gmail.com>`,
+      from: `"SUNGRID ENERGY CRM" <himanshu.prpwebs@gmail.com>`,
       to: email,
-      subject: 'Welcome to Construction CRM',
+      subject: 'Welcome to SUNGRID ENERGY CRM',
       html: `
-        <h1>Welcome to Construction CRM!</h1>
+        <h1>Welcome to SUNGRID ENERGY CRM!</h1>
         <p>Hello ${name},</p>
         <p>Your account has been successfully created. You can now log in to start managing your Leads.</p>
         <p>Login URL: ${config.LeadUrl}/login</p>
-        <p>Thank you for choosing Construction CRM!</p>
+        <p>Thank you for choosing SUNGRID ENERGY CRM!</p>
       `,
     });
   } catch (error) {
@@ -35,7 +35,7 @@ const sendResetPasswordEmail = async (email, name, token) => {
   try {
     const resetUrl = `${config.LeadUrl}/reset-password/${token}`;
     await transporter.sendMail({
-      from: `"Construction CRM" <himanshu.prpwebs@gmail.com>`,
+      from: `"SUNGRID ENERGY CRM" <himanshu.prpwebs@gmail.com>`,
       to: email,
       subject: 'Password Reset Request',
       html: `
@@ -55,7 +55,7 @@ const sendResetPasswordEmail = async (email, name, token) => {
 const sendOtpEmail = async (email, name, otp, expiryMinutes) => {
   try {
     await transporter.sendMail({
-      from: `"Construction CRM" <himanshu.prpwebs@gmail.com>`,
+      from: `"SUNGRID ENERGY" <himanshu.prpwebs@gmail.com>`,
       to: email,
       subject: 'Your Verification Code',
       html: `
@@ -77,7 +77,7 @@ const sendReminderEmail = async (reminder) => {
   try {
     const lead = await reminder.populate('Lead', 'name company email');
     await transporter.sendMail({
-      from: `"Construction CRM Reminders" <himanshu.prpwebs@gmail.com>`,
+      from: `"SUNGRID ENERGY Reminders" <himanshu.prpwebs@gmail.com>`,
       to: reminder.user.email,
       subject: `Reminder: ${reminder.title}`,
       html: `
@@ -99,13 +99,13 @@ const sendReminderEmail = async (reminder) => {
 const sendUserCreatedOtpEmail = async (email, name, userId, otp, expiryMinutes) => {
   try {
     await transporter.sendMail({
-      from: `"Construction CRM" <himanshu.prpwebs@gmail.com>`,
+      from: `"SUNGRID ENERGY" <himanshu.prpwebs@gmail.com>`,
       to: email,
-      subject: 'BuildTrack Pro CRM - Verify Your Account',
+      subject: 'SUNGRID ENERGY CRM - Verify Your Account',
       html: `
         <h1>Verify Your Account</h1>
         <p>Hello ${name},</p>
-        <p>Your BuildTrack Pro CRM account has been created by the administrator.</p>
+        <p>Your SUNGRID ENERGY CRM account has been created by the administrator.</p>
         <p><strong>User ID:</strong> ${userId}</p>
         <p>Your verification OTP is:</p>
         <h2 style="letter-spacing: 4px;">${otp}</h2>
@@ -132,7 +132,7 @@ const sendSiteVisitAssignmentEmail = async (user, visit) => {
   }).catch((error) => console.error('Site visit in-app notification error:', error.message));
   try {
     await transporter.sendMail({
-      from: '"Construction CRM" <himanshu.prpwebs@gmail.com>',
+      from: '"SUNGRID ENERGY" <himanshu.prpwebs@gmail.com>',
       to: user.email,
       subject: 'New site visit assigned',
       html: `<p>Hello ${user.name},</p><p>A site visit has been assigned to you for ${new Date(visit.scheduledAt).toLocaleString()}.</p><p><strong>Location:</strong> ${visit.address}</p><p><strong>Priority:</strong> ${visit.priority}</p>`,
@@ -150,7 +150,7 @@ const sendAttendanceDecisionEmail = async (user, status, remarks) => {
   }).catch((error) => console.error('Attendance in-app notification error:', error.message));
   try {
     await transporter.sendMail({
-      from: '"Construction CRM" <himanshu.prpwebs@gmail.com>',
+      from: '"SUNGRID ENERGY" <himanshu.prpwebs@gmail.com>',
       to: user.email,
       subject: `Attendance ${status.toLowerCase()}`,
       html: `<p>Hello ${user.name},</p><p>Your attendance request was <strong>${status.toLowerCase()}</strong>.</p>${remarks ? `<p>Manager remarks: ${remarks}</p>` : ''}`,
@@ -169,7 +169,7 @@ const sendLeadAssignmentEmail = async (user, lead) => {
   });
   try {
     await transporter.sendMail({
-      from: '"Construction CRM" <himanshu.prpwebs@gmail.com>',
+      from: '"SUNGRID ENERGY" <himanshu.prpwebs@gmail.com>',
       to: user.email,
       subject: 'A lead has been assigned to you',
       html: `<p>Hello ${user.name},</p><p><strong>${lead.name}</strong> has been assigned to you. Please follow up with the customer.</p>`,
@@ -188,7 +188,7 @@ const sendLeadStageNotificationEmail = async (user, lead) => {
   });
   try {
     await transporter.sendMail({
-      from: '"Construction CRM" <himanshu.prpwebs@gmail.com>',
+      from: '"SUNGRID ENERGY" <himanshu.prpwebs@gmail.com>',
       to: user.email,
       subject: 'Lead ready for site visit assignment',
       html: `<p>Hello ${user.name},</p><p><strong>${lead.name}</strong> has reached Site Visit Planned and is ready for a Sales Executive assignment.</p>`,
@@ -207,7 +207,7 @@ const sendSiteVisitStatusEmail = async (user, visit, status) => {
   }).catch((error) => console.error('Site visit status in-app notification error:', error.message));
   try {
     await transporter.sendMail({
-      from: '"Construction CRM" <himanshu.prpwebs@gmail.com>',
+      from: '"SUNGRID ENERGY" <himanshu.prpwebs@gmail.com>',
       to: user.email,
       subject: `Site visit ${status}`,
       html: `<p>Hello ${user.name},</p><p>Site visit <strong>${visit._id}</strong> was marked <strong>${status}</strong> by the assigned executive.</p>${(visit.notes || visit.completionNotes) ? `<p>Notes: ${visit.notes || visit.completionNotes}</p>` : ''}`,

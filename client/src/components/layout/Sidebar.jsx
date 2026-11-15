@@ -14,7 +14,7 @@ const Sidebar = ({ pinned, onTogglePin }) => {
   const isAdmin = user?.role === 'admin';
   const isManager = user?.role === 'manager';
   const isTelecaller = user?.role === 'telecaller';
-  const isSalesExecutive = user?.role === 'sales executer';
+  const isSalesExecutive = user?.role === 'Sales Executive';
   const isAuditor = user?.role === 'auditor';
   const isManagerOrAdmin = isAdmin || isManager;
   const telecallerItems = [];

@@ -43,7 +43,7 @@ New notification events are pushed to the authenticated user's Socket.IO connect
 
 # Teams and Users API
 
-All routes require a bearer access token. Role identifiers are the lowercase values stored in `User.role`: `admin`, `manager`, `telecaller`, and `sales executer`. The `User.teamIds` array is the team-membership source used for manager scoping. Assigning a team lead synchronizes that manager's membership automatically.
+All routes require a bearer access token. Role identifiers are the lowercase values stored in `User.role`: `admin`, `manager`, `telecaller`, and `Sales Executive`. The `User.teamIds` array is the team-membership source used for manager scoping. Assigning a team lead synchronizes that manager's membership automatically.
 
 ## Teams
 
@@ -72,7 +72,7 @@ The canonical admin user-management routes are also under `/api/users`; role and
 
 # Leads API
 
-All routes require a bearer access token. Role values are `admin`, `manager`, `telecaller`, and `sales executer`. Telecallers and Sales Executives see assigned leads; Managers see leads in their teams; Admins see all leads.
+All routes require a bearer access token. Role values are `admin`, `manager`, `telecaller`, and `Sales Executive`. Telecallers and Sales Executives see assigned leads; Managers see leads in their teams; Admins see all leads.
 
 | Method | Path | Access | Description |
 | --- | --- | --- | --- |

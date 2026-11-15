@@ -31,7 +31,7 @@ const AssignSalesExecutiveModal = ({ lead, onClose, onAssigned }) => {
       try {
         const res = await userService.getUsers();
         const allUsers = res.data?.data || res.data || [];
-        const salesExecs = allUsers.filter(u => u.role === 'sales executer' && u.isActive !== false);
+        const salesExecs = allUsers.filter(u => u.role === 'Sales Executive' && u.isActive !== false);
         setExecutives(salesExecs);
         if (salesExecs.length > 0) {
           setFormData(prev => ({ ...prev, executiveId: salesExecs[0]._id }));
@@ -151,7 +151,7 @@ const AssignSalesExecutiveModal = ({ lead, onClose, onAssigned }) => {
               <div style={{ padding: '10px', color: '#64748b', fontSize: '13px' }}>Loading sales executives...</div>
             ) : executives.length === 0 ? (
               <div style={{ padding: '10px', background: '#fef2f2', color: '#b91c1c', borderRadius: '8px', fontSize: '13px' }}>
-                No active users with role "sales executer" found. Please ask Admin/Manager to assign a sales executor user.
+                No active users with role "Sales Executive" found. Please ask Admin/Manager to assign a sales executor user.
               </div>
             ) : (
               <select

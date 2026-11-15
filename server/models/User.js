@@ -20,7 +20,7 @@ const userSchema = new mongoose.Schema({
     // Accept common valid email formats including plus addressing
     match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Please add a valid email'],
   },
-    password: {
+  password: {
     type: String,
     minlength: 6,
     select: false,
@@ -30,7 +30,7 @@ const userSchema = new mongoose.Schema({
   },
   role: {
     type: String,
-    enum: ['admin', 'auditor', 'manager', 'telecaller', 'sales executer'],
+    enum: ['admin', 'auditor', 'manager', 'telecaller', 'Sales Executive'],
     default: 'telecaller',
   },
   phone: {
@@ -93,7 +93,7 @@ const userSchema = new mongoose.Schema({
     default: Date.now,
   },
 
-    teamIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Team' }],
+  teamIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Team' }],
 
   isDeleted: {
     type: Boolean,
@@ -116,7 +116,7 @@ const userSchema = new mongoose.Schema({
     ],
     default: [],
   },
-  
+
 });
 
 // Encrypt password using bcrypt

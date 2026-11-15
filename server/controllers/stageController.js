@@ -273,7 +273,7 @@ const updateLeadstage = async (req, res) => {
     }
 
     // Sales Executive: Cannot finalize Quotation or Converted (Manager/Admin only)
-    if (userRole === 'sales executer' || userRole === 'user') {
+    if (userRole === 'Sales Executive' || userRole === 'user') {
       const restrictedForSales = ['quotation', 'converted'];
       if (restrictedForSales.some((s) => targetStageName.includes(s))) {
         return res.status(403).json({

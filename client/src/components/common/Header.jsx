@@ -128,7 +128,7 @@ const Header = () => {
               title="Active Role"
             >
               <span>{user.role === 'admin' ? '👑' : user.role === 'manager' ? '👔' : user.role === 'telecaller' ? '📞' : '🚗'}</span>
-              <span style={{ textTransform: 'capitalize' }}>{user.role === 'sales executer' ? 'Sales Exec' : user.role}</span>
+              <span style={{ textTransform: 'capitalize' }}>{user.role === 'Sales Executive' ? 'Sales Exec' : user.role}</span>
             </div>
           )}
 
@@ -239,7 +239,7 @@ const Header = () => {
               </div>
               <div className="d-none d-sm-block text-start">
                 <div className="fw-semibold" style={{ fontSize: '13px', lineHeight: 1.1 }}>{user?.name || 'User'}</div>
-                <small className="text-muted" style={{ fontSize: '11px', textTransform: 'capitalize' }}>{user?.role === 'sales executer' ? 'Sales Exec' : user?.role || 'Guest'}</small>
+                <small className="text-muted" style={{ fontSize: '11px', textTransform: 'capitalize' }}>{user?.role === 'Sales Executive' ? 'Sales Exec' : user?.role || 'Guest'}</small>
               </div>
               <FaChevronDown size={10} color="#94a3b8" />
             </button>
@@ -317,7 +317,7 @@ const Header = () => {
               </button>
             </div>
             <p style={{ fontSize: '14px', color: '#475569' }}>
-             <strong>SUNGRID ENERGY</strong> is a CRM built for construction businesses to manage
+              <strong>SUNGRID ENERGY</strong> is a CRM built for construction businesses to manage
               leads, track project stages, log leadremarks, and stay on top of follow-ups — all in one place.
             </p>
             <div style={{ fontSize: '13px', color: '#64748b' }}>

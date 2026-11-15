@@ -519,7 +519,7 @@ const listUsersScoped = async (req, res) => {
     let query = { isDeleted: { $ne: true } };
     if (req.user.role === 'manager') {
       query._id = { $ne: req.user.id };
-      query.role = { $in: ['telecaller', 'sales executer'] };
+      query.role = { $in: ['telecaller', 'Sales Executive'] };
       query.teamIds = { $in: req.user.teamIds || [] };
     }
     const users = await User.find(query).select('-password -refreshToken');
@@ -543,6 +543,6 @@ module.exports = {
   assignRole,
   assignPermissions,
   updateProfile,
-   updateUserRestricted, 
-   listUsersScoped
+  updateUserRestricted,
+  listUsersScoped
 };

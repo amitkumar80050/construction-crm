@@ -63,7 +63,7 @@ const getLeads = async (req, res) => {
       } else {
         query.team = { $in: authorizedTeamIds };
       }
-    } else if (req.user.role === 'telecaller' || req.user.role === 'sales executer') {
+    } else if (req.user.role === 'telecaller' || req.user.role === 'Sales Executive') {
       const userTeamIds = (req.user.teamIds || []).map(String);
       if (selectedTeam && selectedTeam !== 'all') {
         if (!userTeamIds.includes(String(selectedTeam))) {
@@ -112,7 +112,7 @@ const canAccessLead = async (lead, req, UserModel = User) => {
   const userTeamIds = (req.user.teamIds || []).map(String);
   const leadTeamId = lead.team?._id ? String(lead.team._id) : (lead.team ? String(lead.team) : null);
 
-  if (['telecaller', 'sales executer'].includes(req.user.role)) {
+  if (['telecaller', 'Sales Executive'].includes(req.user.role)) {
     const isAssigned = String(lead.assignedTo?._id || lead.assignedTo) === String(req.user.id);
     const belongsToMyTeam = leadTeamId && userTeamIds.includes(leadTeamId);
     return isAssigned && (userTeamIds.length === 0 || !leadTeamId || belongsToMyTeam);
@@ -134,7 +134,7 @@ const canAccessLead = async (lead, req, UserModel = User) => {
 };
 
 const canReassignLead = (role) => ['admin', 'manager'].includes(role);
-const canAssignToRole = (assigneeRole, pipelineStage) => assigneeRole !== 'sales executer' || pipelineStage === 'SITE_VISIT_PLANNED';
+const canAssignToRole = (assigneeRole, pipelineStage) => assigneeRole !== 'Sales Executive' || pipelineStage === 'SITE_VISIT_PLANNED';
 
 async function getTeamUserIds(teamIds) {
   const users = await User.find({ teamIds: { $in: teamIds } }).select('_id');
@@ -372,7 +372,7 @@ const updateLead = async (req, res) => {
       if (assignedTo) {
         const assignee = await User.findOne({
           _id: assignedTo,
-          role: { $in: ['telecaller', 'sales executer'] },
+          role: { $in: ['telecaller', 'Sales Executive'] },
           isActive: true,
           isDeleted: { $ne: true },
         }).select('name email teamIds role');
@@ -462,7 +462,7 @@ const reassignLead = async (req, res) => {
 
     const assignee = await User.findOne({
       _id: req.body.assignedTo,
-      role: { $in: ['telecaller', 'sales executer'] },
+      role: { $in: ['telecaller', 'Sales Executive'] },
       isActive: true,
       isDeleted: { $ne: true },
     }).select('name email teamIds');

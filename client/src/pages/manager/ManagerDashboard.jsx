@@ -41,7 +41,7 @@ const STAGE_COLORS = {
 const ROLE_CONFIG = {
   manager: { label: 'Manager', color: '#8b5cf6', bg: '#f5f3ff', border: '#ddd6fe', icon: FaUserTie },
   telecaller: { label: 'Telecaller', color: '#2563eb', bg: '#eff6ff', border: '#bfdbfe', icon: FaHeadset },
-  'sales executer': { label: 'Sales Exec', color: '#059669', bg: '#ecfdf5', border: '#a7f3d0', icon: FaBriefcase },
+  'Sales Executive': { label: 'Sales Exec', color: '#059669', bg: '#ecfdf5', border: '#a7f3d0', icon: FaBriefcase },
   admin: { label: 'Admin', color: '#d97706', bg: '#fffbeb', border: '#fde68a', icon: FaUserShield },
   auditor: { label: 'Auditor', color: '#475569', bg: '#f1f5f9', border: '#cbd5e1', icon: FaUserShield },
 };
@@ -194,7 +194,7 @@ const ManagerDashboard = () => {
   };
 
   const stageCount = (name) => data.stages.find((stage) => stage._id === name)?.count || 0;
-  const teamExecutives = (data.team || []).filter((member) => member.role === 'sales executer');
+  const teamExecutives = (data.team || []).filter((member) => member.role === 'Sales Executive');
 
   // Extract unique teams from teams list and members
   const teamsList = useMemo(() => {
@@ -595,7 +595,7 @@ const ManagerDashboard = () => {
                       <option value="all">All Roles</option>
                       <option value="manager">👔 Managers</option>
                       <option value="telecaller">🎧 Telecallers</option>
-                      <option value="sales executer">💼 Sales Executers</option>
+                      <option value="Sales Executive">💼 Sales Executives</option>
                       <option value="admin">🛡️ Admins</option>
                     </select>
 
@@ -1190,12 +1190,12 @@ const ManagerDashboard = () => {
                           const execName = v.assignedTo?.name || 'Unassigned Executive';
                           const dateStr = v.scheduledAt
                             ? new Date(v.scheduledAt).toLocaleString(undefined, {
-                                month: 'short',
-                                day: 'numeric',
-                                year: 'numeric',
-                                hour: '2-digit',
-                                minute: '2-digit',
-                              })
+                              month: 'short',
+                              day: 'numeric',
+                              year: 'numeric',
+                              hour: '2-digit',
+                              minute: '2-digit',
+                            })
                             : '—';
 
                           const statusColors = {
@@ -1250,14 +1250,14 @@ const ManagerDashboard = () => {
                                       v.priority === 'HIGH'
                                         ? '#fee2e2'
                                         : v.priority === 'MEDIUM'
-                                        ? '#fef3c7'
-                                        : '#f1f5f9',
+                                          ? '#fef3c7'
+                                          : '#f1f5f9',
                                     color:
                                       v.priority === 'HIGH'
                                         ? '#b91c1c'
                                         : v.priority === 'MEDIUM'
-                                        ? '#b45309'
-                                        : '#475569',
+                                          ? '#b45309'
+                                          : '#475569',
                                   }}
                                 >
                                   {v.priority || 'MEDIUM'}
@@ -1361,17 +1361,17 @@ const ManagerDashboard = () => {
                           <td>
                             {record.checkInTime || record.markedAt
                               ? new Date(record.checkInTime || record.markedAt).toLocaleTimeString([], {
-                                  hour: 'numeric',
-                                  minute: '2-digit',
-                                })
+                                hour: 'numeric',
+                                minute: '2-digit',
+                              })
                               : '—'}
                           </td>
                           <td>
                             {record.checkOutTime
                               ? new Date(record.checkOutTime).toLocaleTimeString([], {
-                                  hour: 'numeric',
-                                  minute: '2-digit',
-                                })
+                                hour: 'numeric',
+                                minute: '2-digit',
+                              })
                               : 'Not checked out'}
                           </td>
                           <td>
@@ -1385,14 +1385,14 @@ const ManagerDashboard = () => {
                                   record.status === 'APPROVED'
                                     ? '#dcfce7'
                                     : record.status === 'REJECTED'
-                                    ? '#fee2e2'
-                                    : '#fef3c7',
+                                      ? '#fee2e2'
+                                      : '#fef3c7',
                                 color:
                                   record.status === 'APPROVED'
                                     ? '#15803d'
                                     : record.status === 'REJECTED'
-                                    ? '#b91c1c'
-                                    : '#b45309',
+                                      ? '#b91c1c'
+                                      : '#b45309',
                               }}
                             >
                               {record.status}

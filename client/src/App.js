@@ -57,13 +57,23 @@ import VerifyOTP from './pages/VerifyOTP';
 import VerifyUser from './pages/VerifyUser';
 import MyVisits from './pages/MyVisits';
 import VisitDetail from './pages/VisitDetail';
+import DevCredits from './pages/DevCredits';
+import DevShortcutListener, { DEV_PORTAL_ROUTE } from './components/common/DevShortcutListener';
 
 function AppContent() {
   const { isAuthenticated, user } = useAuth();
 
   return (
     <BrowserRouter>
+      {/* Global hidden keyboard shortcut (Ctrl + Shift + D) listener */}
+      <DevShortcutListener />
       <Routes>
+        {/* Private developer credit portal accessible via configurable secret route or /dev-credits */}
+        <Route path="/dev-credits" element={<DevCredits />} />
+        {DEV_PORTAL_ROUTE !== '/dev-credits' && (
+          <Route path={DEV_PORTAL_ROUTE} element={<DevCredits />} />
+        )}
+
         {/* Auth Routes */}
         <Route element={<AuthLayout />}>
           <Route path="/login" element={!isAuthenticated ? <Login /> : <Navigate to="/dashboard" />} />
@@ -74,9 +84,9 @@ function AppContent() {
         {/* Protected Routes */}
         <Route element={<PrivateRoute />}>
           <Route element={user?.role === 'admin' ? <AdminLayout /> : <UserLayout />}>
-            <Route path="/dashboard" element={user?.role === 'auditor' ? <MyLogs /> : user?.role === 'manager' ? <ManagerDashboard /> : user?.role === 'telecaller' ? <TelecallerDashboard /> : user?.role === 'sales executer' ? <SalesExecutiveDashboard /> : <Dashboard />} />
+            <Route path="/dashboard" element={user?.role === 'auditor' ? <MyLogs /> : user?.role === 'manager' ? <ManagerDashboard /> : user?.role === 'telecaller' ? <TelecallerDashboard /> : user?.role === 'Sales Executive' ? <SalesExecutiveDashboard /> : <Dashboard />} />
             <Route path="/site-visits" element={<SiteVisits />} />
-            <Route path="/my-visits" element={['sales executer', 'manager', 'admin'].includes(user?.role) ? <MyVisits /> : <Navigate to="/dashboard" replace />} />
+            <Route path="/my-visits" element={['Sales Executive', 'manager', 'admin'].includes(user?.role) ? <MyVisits /> : <Navigate to="/dashboard" replace />} />
             <Route path="/visits/:id" element={<VisitDetail />} />
             <Route path="/manager-dashboard" element={user?.role === 'manager' || user?.role === 'admin' ? <ManagerDashboard /> : <Navigate to="/dashboard" />} />
             <Route path="/manager/team" element={user?.role === 'manager' || user?.role === 'admin' ? <ManagerTeam /> : <Navigate to="/dashboard" replace />} />

@@ -28,7 +28,7 @@ const Leads = () => {
     if (distributeModalOpen) {
       teamService.getTeams().then(res => {
         setAvailableTeams(res.data?.data || []);
-      }).catch(() => {});
+      }).catch(() => { });
     }
   }, [distributeModalOpen]);
 
@@ -404,7 +404,7 @@ const Leads = () => {
                   }}
                 >
                   <option value="telecaller">Telecallers (Calling & Qualification)</option>
-                  <option value="sales executer">Sales Executives (Site Visits & Closing)</option>
+                  <option value="Sales Executive">Sales Executives (Site Visits & Closing)</option>
                 </select>
               </div>
 

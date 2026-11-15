@@ -15,42 +15,42 @@ const validateTeamLead = async (teamLeadId) => {
 };
 
 const createTeam = async (req, res) => {
-    try {
-      const { department, description, teamLead } = req.body;
-      const name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
-      const code = typeof req.body.code === 'string' ? req.body.code.trim().toUpperCase() : '';
-      if (!name || !code) {
-        return res.status(400).json({ success: false, message: 'Team name and code are required' });
-      }
-
-      const existingName = await Team.findOne({ name: new RegExp(`^${escapeRegex(name)}$`, 'i') });
-      if (existingName) {
-        return res.status(400).json({ success: false, message: 'Team name already exists' });
-      }
-      const existingCode = await Team.findOne({ code });
-      if (existingCode) {
-        return res.status(400).json({ success: false, message: 'Team code already exists' });
-      }
-
-      const leadResult = await validateTeamLead(teamLead);
-      if (leadResult?.error) return res.status(400).json({ success: false, message: leadResult.error });
-
-      const team = await Team.create({
-        name, code, department, description,
-        teamLead: teamLead || null, createdBy: req.user.id,
-      });
-      if (teamLead) {
-        await syncTeamManagerMembership({ Team, User, teamId: team._id, nextManagerId: teamLead });
-      }
-
-      await Activity.create({ user: req.user.id, type: 'create', module: 'team', description: `Created team: ${team.name} (${team.code})` });
-      res.status(201).json({ success: true, data: team });
-    } catch (error) {
-      console.error(error);
-      if (error.code === 11000) return res.status(400).json({ success: false, message: 'Team name or code already exists' });
-      res.status(500).json({ success: false, message: 'Server Error' });
+  try {
+    const { department, description, teamLead } = req.body;
+    const name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
+    const code = typeof req.body.code === 'string' ? req.body.code.trim().toUpperCase() : '';
+    if (!name || !code) {
+      return res.status(400).json({ success: false, message: 'Team name and code are required' });
     }
-  };
+
+    const existingName = await Team.findOne({ name: new RegExp(`^${escapeRegex(name)}$`, 'i') });
+    if (existingName) {
+      return res.status(400).json({ success: false, message: 'Team name already exists' });
+    }
+    const existingCode = await Team.findOne({ code });
+    if (existingCode) {
+      return res.status(400).json({ success: false, message: 'Team code already exists' });
+    }
+
+    const leadResult = await validateTeamLead(teamLead);
+    if (leadResult?.error) return res.status(400).json({ success: false, message: leadResult.error });
+
+    const team = await Team.create({
+      name, code, department, description,
+      teamLead: teamLead || null, createdBy: req.user.id,
+    });
+    if (teamLead) {
+      await syncTeamManagerMembership({ Team, User, teamId: team._id, nextManagerId: teamLead });
+    }
+
+    await Activity.create({ user: req.user.id, type: 'create', module: 'team', description: `Created team: ${team.name} (${team.code})` });
+    res.status(201).json({ success: true, data: team });
+  } catch (error) {
+    console.error(error);
+    if (error.code === 11000) return res.status(400).json({ success: false, message: 'Team name or code already exists' });
+    res.status(500).json({ success: false, message: 'Server Error' });
+  }
+};
 
 const getTeams = async (req, res) => {
   try {
@@ -132,7 +132,7 @@ const getTeam = async (req, res) => {
     const team = await Team.findById(req.params.teamId).populate('teamLead', 'name userId email role');
     if (!team) return res.status(404).json({ success: false, message: 'Team not found' });
     let isMember = (req.user.teamIds || []).some((id) => String(id?._id || id) === String(team._id)) ||
-                   String(team.teamLead?._id || team.teamLead) === String(req.user._id);
+      String(team.teamLead?._id || team.teamLead) === String(req.user._id);
     if (req.user.role !== 'admin' && !isMember) {
       if (team.status !== 'ARCHIVED') {
         await User.findByIdAndUpdate(req.user._id, { $addToSet: { teamIds: team._id } });
@@ -200,12 +200,12 @@ const updateTeam = async (req, res) => {
     if (description !== undefined) team.description = description;
     if (status) team.status = status;
     team.teamLead = nextTeamLead;
-      try {
-        await team.save();
-      } catch (error) {
-        if (error.code === 11000) return res.status(400).json({ success: false, message: 'Team name or code already exists' });
-        throw error;
-      }
+    try {
+      await team.save();
+    } catch (error) {
+      if (error.code === 11000) return res.status(400).json({ success: false, message: 'Team name or code already exists' });
+      throw error;
+    }
     await syncTeamManagerMembership({ Team, User, teamId: team._id, previousManagerId: previousTeamLead, nextManagerId: nextTeamLead });
 
     if (String(previousTeamLead || '') !== String(nextTeamLead || '')) {
@@ -251,7 +251,7 @@ const addMember = async (req, res) => {
 
     const user = await User.findById(userId);
     if (!user) return res.status(404).json({ success: false, message: 'User not found' });
-    if (!['telecaller', 'sales executer'].includes(user.role)) {
+    if (!['telecaller', 'Sales Executive'].includes(user.role)) {
       return res.status(400).json({ success: false, message: 'Only telecallers and sales executives can be added as team members.' });
     }
 

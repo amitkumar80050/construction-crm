@@ -22,7 +22,7 @@ const formatRoleBadge = (role) => {
       return { label: 'Manager / Lead', bg: '#f3e8ff', color: '#7e22ce', border: '#d8b4fe', icon: FaCrown };
     case 'telecaller':
       return { label: 'Telecaller', bg: '#dbeafe', color: '#1d4ed8', border: '#bfdbfe', icon: FaHeadset };
-    case 'sales executer':
+    case 'Sales Executive':
     case 'sales executive':
       return { label: 'Sales Executive', bg: '#dcfce7', color: '#15803d', border: '#bbf7d0', icon: FaBriefcase };
     case 'admin':
@@ -61,11 +61,11 @@ const MyTeam = () => {
         const visibleTeams = (user?.role === 'admin' || user?.role === 'manager' || userTeamIds.size === 0)
           ? availableTeams
           : availableTeams.filter(
-              (team) =>
-                userTeamIds.has(String(team._id)) ||
-                String(team.teamLead?._id || team.teamLead) === currentUserId ||
-                (team.members || []).some((m) => String(m._id || m) === currentUserId)
-            );
+            (team) =>
+              userTeamIds.has(String(team._id)) ||
+              String(team.teamLead?._id || team.teamLead) === currentUserId ||
+              (team.members || []).some((m) => String(m._id || m) === currentUserId)
+          );
 
         setTeams(visibleTeams.length > 0 ? visibleTeams : availableTeams);
       })

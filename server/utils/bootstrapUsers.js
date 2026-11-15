@@ -45,7 +45,7 @@ async function bootstrapDefaultUsers() {
         email: 'sales@buildtrackpro.com',
         altEmail: 'e2e_sales@testcrm.com',
         password: 'password123',
-        role: 'sales executer',
+        role: 'Sales Executive',
         department: 'sales',
         phone: '+91 98765 43213',
       },
@@ -126,14 +126,14 @@ async function bootstrapDefaultUsers() {
 
     // Assign team to users
     await User.updateMany(
-      { _id: { $in: [createdUsers['manager']._id, createdUsers['telecaller']._id, createdUsers['sales executer']._id] } },
+      { _id: { $in: [createdUsers['manager']._id, createdUsers['telecaller']._id, createdUsers['Sales Executive']._id] } },
       { $addToSet: { teamIds: defaultTeam._id } }
     );
 
     // Also assign team to all active non-admin users (e.g. Dinesh Kumar) who have no team yet
     await User.updateMany(
       {
-        role: { $in: ['telecaller', 'sales executer', 'sales executive', 'manager'] },
+        role: { $in: ['telecaller', 'Sales Executive', 'sales executive', 'manager'] },
         $or: [{ teamIds: { $exists: false } }, { teamIds: { $size: 0 } }, { teamIds: null }]
       },
       { $addToSet: { teamIds: defaultTeam._id } }
@@ -190,7 +190,7 @@ async function bootstrapDefaultUsers() {
         address: { street: 'Outer Ring Road, Marathahalli', city: 'Bengaluru', state: 'KA' },
         source: 'website',
         pipelineStage: 'SITE_VISIT_PLANNED',
-        assignedTo: createdUsers['sales executer']._id,
+        assignedTo: createdUsers['Sales Executive']._id,
         team: defaultTeam._id,
       },
       {
@@ -201,7 +201,7 @@ async function bootstrapDefaultUsers() {
         address: { street: 'SG Highway, Bodakdev', city: 'Ahmedabad', state: 'GJ' },
         source: 'call',
         pipelineStage: 'SITE_VISIT_DONE',
-        assignedTo: createdUsers['sales executer']._id,
+        assignedTo: createdUsers['Sales Executive']._id,
         team: defaultTeam._id,
       },
     ];
@@ -235,7 +235,7 @@ async function bootstrapDefaultUsers() {
 
         await SiteVisit.create({
           lead: leadDocs['SITE_VISIT_PLANNED']._id,
-          assignedTo: createdUsers['sales executer']._id,
+          assignedTo: createdUsers['Sales Executive']._id,
           scheduledAt: tomorrow,
           address: 'Outer Ring Road, Marathahalli, Bengaluru, KA',
           priority: 'HIGH',
@@ -254,7 +254,7 @@ async function bootstrapDefaultUsers() {
 
         const doneVisit = await SiteVisit.create({
           lead: leadDocs['SITE_VISIT_DONE']._id,
-          assignedTo: createdUsers['sales executer']._id,
+          assignedTo: createdUsers['Sales Executive']._id,
           scheduledAt: pastDate,
           address: 'SG Highway, Bodakdev, Ahmedabad, GJ',
           priority: 'MEDIUM',
@@ -274,7 +274,7 @@ async function bootstrapDefaultUsers() {
           latitude: 23.0338,
           longitude: 72.5850,
           address: 'SG Highway, Ahmedabad',
-          uploadedBy: createdUsers['sales executer']._id,
+          uploadedBy: createdUsers['Sales Executive']._id,
         });
 
         doneVisit.media = [media._id];
@@ -314,7 +314,7 @@ async function bootstrapDefaultUsers() {
       });
 
       await Notification.create({
-        recipient: createdUsers['sales executer']._id,
+        recipient: createdUsers['Sales Executive']._id,
         type: 'SITE_VISIT_ASSIGNED',
         title: 'New site visit scheduled',
         message: 'Site visit assigned for Outer Ring Road, Bengaluru with high priority.',
