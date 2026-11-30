@@ -70,6 +70,7 @@ const Login = () => {
           <input
             type="email"
             name="email"
+            autoComplete="email"
             value={formData.email}
             onChange={handleChange}
             placeholder="Enter your email"
@@ -85,6 +86,7 @@ const Login = () => {
           <input
             type="password"
             name="password"
+            autoComplete="current-password"
             value={formData.password}
             onChange={handleChange}
             placeholder="Enter your password"
