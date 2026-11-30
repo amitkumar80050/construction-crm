@@ -90,7 +90,7 @@ function mountRoute(mountPath, routePath) {
 
 // All routes mounted the safe way — one broken route never takes down the others
 mountRoute('/api/auth', './routes/authRoutes');
-mountRoute('/api/Leads', './routes/LeadRoutes');
+mountRoute('/api/Leads', './routes/leadRoutes');
 mountRoute('/api/remarks', './routes/remarkRoutes');
 mountRoute('/api/stages', './routes/stageRoutes');
 mountRoute('/api/reminders', './routes/reminderRoutes');
