@@ -2,11 +2,14 @@ const passport = require('passport');
 const GoogleStrategy = require('passport-google-oauth20').Strategy;
 const User = require('../models/User');
 
-if (process.env.GOOGLE_Lead_ID && process.env.GOOGLE_Lead_SECRET) {
+const googleClientId = process.env.GOOGLE_CLIENT_ID || process.env.GOOGLE_Lead_ID;
+const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET || process.env.GOOGLE_Lead_SECRET;
+
+if (googleClientId && googleClientSecret) {
   passport.use(new GoogleStrategy(
     {
-      LeadID: process.env.GOOGLE_Lead_ID,
-      Leadsecret: process.env.GOOGLE_Lead_SECRET,
+      clientID: googleClientId,
+      clientSecret: googleClientSecret,
       callbackURL: '/api/auth/google/callback',
     },
     async (accessToken, refreshToken, profile, done) => {
