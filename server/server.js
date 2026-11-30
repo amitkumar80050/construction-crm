@@ -42,7 +42,16 @@ if (process.env.MONGO_URI) {
 
 // Replace app.listen(PORT, ...) with:
 const httpServer = http.createServer(app);
-const io = new Server(httpServer, { cors: { origin: process.env.Lead_URL || 'http://localhost:3000' } });
+const socketEnvOrigins = (process.env.CLIENT_URL || process.env.Lead_URL || '')
+  .split(',')
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+const socketOrigins = Array.from(new Set([
+  ...socketEnvOrigins,
+  'https://construction-crm-ouey.vercel.app',
+  'http://localhost:3000',
+]));
+const io = new Server(httpServer, { cors: { origin: socketOrigins, credentials: true } });
 initSocket(io);
 
 function startServer() {

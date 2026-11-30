@@ -23,11 +23,19 @@ dotenv.config();
 
 const app = express();
 
-const allowedOrigins = [process.env.Lead_URL || 'http://localhost:3000'];
-if (process.env.NODE_ENV !== 'production') {
-  allowedOrigins.push('http://localhost:3000', 'http://localhost:5173');
-}
-app.use(cors({ origin: allowedOrigins, credentials: true }));
+const envOrigins = (process.env.CLIENT_URL || process.env.Lead_URL || '')
+  .split(',')
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+const allowedOrigins = Array.from(new Set([
+  ...envOrigins,
+  'https://construction-crm-ouey.vercel.app',
+  'http://localhost:3000',
+  ...(process.env.NODE_ENV !== 'production' ? ['http://localhost:5173'] : []),
+]));
+const corsOptions = { origin: allowedOrigins, credentials: true };
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan('dev'));

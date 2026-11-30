@@ -1,7 +1,8 @@
 import axios from 'axios';
 
 // Resolve base API URL (supports REACT_APP_API_URL or defaults to localhost 5001 / 5000 / relative /api)
-const DEFAULT_API_URL = process.env.REACT_APP_API_URL || ' https://construction-crm-nevb.onrender.com/api';
+const rawDevApiUrl = (process.env.REACT_APP_API_URL || 'https://construction-crm-nevb.onrender.com/api').trim().replace(/\/+$/, '');
+const DEFAULT_API_URL = rawDevApiUrl.endsWith('/api') ? rawDevApiUrl : `${rawDevApiUrl}/api`;
 
 // Create isolated Axios instance specifically for developer portal
 // This prevents regular CRM interceptors from force-redirecting to /login on 401

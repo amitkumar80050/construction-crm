@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-export const API_URL = process.env.REACT_APP_API_URL || ' https://construction-crm-nevb.onrender.com/api';
+const rawApiUrl = (process.env.REACT_APP_API_URL || 'https://construction-crm-nevb.onrender.com/api').trim().replace(/\/+$/, '');
+export const API_URL = rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl}/api`;
 export const SERVER_URL = API_URL.replace(/\/api\/?$/, '');
 
 const api = axios.create({
