@@ -1,14 +1,13 @@
 import { useEffect, useRef } from 'react';
 import io from 'socket.io-client';
+import { SERVER_URL } from '../services/api';
 
 export function useSocket() {
   const socketRef = useRef(null);
   useEffect(() => {
     const token = localStorage.getItem('token');
     if (!token) return undefined;
-    const apiUrl = process.env.REACT_APP_API_URL;
-    const socketUrl = process.env.REACT_APP_SOCKET_URL
-      || (apiUrl?.startsWith('/') ? window.location.origin : apiUrl?.replace(/\/api\/?$/, '') || 'http://localhost:5001');
+    const socketUrl = process.env.REACT_APP_SOCKET_URL?.trim() || SERVER_URL;
 
     try {
       socketRef.current = io(socketUrl, {

@@ -3,8 +3,6 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 
 import { useAuth } from '../hooks/useAuth';
 
-const API_BASE = process.env.REACT_APP_API_URL || 'http://localhost:5001/api';
-
 const Login = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
