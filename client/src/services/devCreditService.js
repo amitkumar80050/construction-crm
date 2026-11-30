@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 // Resolve base API URL (supports REACT_APP_API_URL or defaults to localhost 5001 / 5000 / relative /api)
-const DEFAULT_API_URL = process.env.REACT_APP_API_URL || 'https://construction-crm-3dgg.vercel.app/api';
+const DEFAULT_API_URL = process.env.REACT_APP_API_URL || ' https://construction-crm-nevb.onrender.com/api';
 
 // Create isolated Axios instance specifically for developer portal
 // This prevents regular CRM interceptors from force-redirecting to /login on 401
@@ -31,13 +31,13 @@ export const setSessionToken = (token) => {
     } else {
       sessionStorage.removeItem(TOKEN_KEY);
     }
-  } catch (e) { }
+  } catch (e) {}
 };
 
 export const clearSessionToken = () => {
   try {
     sessionStorage.removeItem(TOKEN_KEY);
-  } catch (e) { }
+  } catch (e) {}
 };
 
 // Add token in Authorization header as fallback if cookies are partitioned across ports in dev
