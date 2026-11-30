@@ -49,9 +49,20 @@ const socketEnvOrigins = (process.env.CLIENT_URL || process.env.Lead_URL || '')
 const socketOrigins = Array.from(new Set([
   ...socketEnvOrigins,
   'https://construction-crm-ouey.vercel.app',
+  'https://construction-crm-git-main-amit-a56b.vercel.app',
   'http://localhost:3000',
 ]));
-const io = new Server(httpServer, { cors: { origin: socketOrigins, credentials: true } });
+const io = new Server(httpServer, {
+  cors: {
+    origin: (origin, callback) => {
+      if (!origin || socketOrigins.includes(origin) || /^https:\/\/construction-crm[\w-]*\.vercel\.app$/.test(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error(`Socket CORS blocked for origin: ${origin}`));
+    },
+    credentials: true,
+  },
+});
 initSocket(io);
 
 function startServer() {

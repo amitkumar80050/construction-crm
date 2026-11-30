@@ -30,10 +30,24 @@ const envOrigins = (process.env.CLIENT_URL || process.env.Lead_URL || '')
 const allowedOrigins = Array.from(new Set([
   ...envOrigins,
   'https://construction-crm-ouey.vercel.app',
+  'https://construction-crm-git-main-amit-a56b.vercel.app',
   'http://localhost:3000',
   ...(process.env.NODE_ENV !== 'production' ? ['http://localhost:5173'] : []),
 ]));
-const corsOptions = { origin: allowedOrigins, credentials: true };
+const isAllowedOrigin = (origin) => {
+  if (!origin) return true;
+  if (allowedOrigins.includes(origin)) return true;
+  return /^https:\/\/construction-crm[\w-]*\.vercel\.app$/.test(origin);
+};
+const corsOptions = {
+  origin: (origin, callback) => {
+    if (isAllowedOrigin(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error(`CORS blocked for origin: ${origin}`));
+  },
+  credentials: true,
+};
 app.use(cors(corsOptions));
 app.options('*', cors(corsOptions));
 app.use(express.json());
