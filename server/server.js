@@ -27,7 +27,19 @@ if (process.env.MONGO_URI) {
         const targetAdmin = await User.findOne({ email: 'amityadav80050@gmail.com' });
         const legacyAdmin = await User.findOne({ email: 'admin@buildtrackpro.com' });
         if (!targetAdmin || legacyAdmin) {
-          await User.deleteMany({});
+          const Lead = require('./models/Lead');
+          const SiteVisit = require('./models/SiteVisit');
+          const Remark = require('./models/Remark');
+          const Notification = require('./models/Notification');
+          const Attendance = require('./models/Attendance');
+          await Promise.all([
+            User.deleteMany({}),
+            Lead.deleteMany({}),
+            SiteVisit.deleteMany({}),
+            Remark.deleteMany({}),
+            Notification.deleteMany({}),
+            Attendance.deleteMany({}),
+          ]);
           const admin = await User.create({
             userId: 'USR-0001',
             name: 'Amit yadav',

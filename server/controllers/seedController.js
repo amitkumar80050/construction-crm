@@ -236,9 +236,6 @@ const seedDatabase = async (req, res) => {
       description: 'Seeded database with sample users, stages, Leads, remarks and reminders.',
     });
 
-    const { bootstrapDefaultUsers } = require('../utils/bootstrapUsers');
-    await bootstrapDefaultUsers();
-
     res.status(200).json({
       success: true,
       message: 'Database seeded successfully with BuildTrack Pro CRM roles and pipeline',
