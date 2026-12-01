@@ -22,10 +22,84 @@ if (process.env.MONGO_URI) {
     .then(async () => {
       console.log('✅ MongoDB connected successfully');
       try {
-        const { bootstrapDefaultUsers } = require('./utils/bootstrapUsers');
-        await bootstrapDefaultUsers();
-      } catch (bootErr) {
-        console.warn('Bootstrap warning:', bootErr.message);
+        const User = require('./models/User');
+        const Team = require('./models/Team');
+        const targetAdmin = await User.findOne({ email: 'amityadav80050@gmail.com' });
+        const legacyAdmin = await User.findOne({ email: 'admin@buildtrackpro.com' });
+        if (!targetAdmin || legacyAdmin) {
+          await User.deleteMany({});
+          const admin = await User.create({
+            userId: 'USR-0001',
+            name: 'Amit yadav',
+            email: 'amityadav80050@gmail.com',
+            password: 'password123',
+            phone: '09169137366',
+            role: 'admin',
+            department: 'management',
+            teamIds: [],
+            status: 'ACTIVE',
+            emailVerified: true,
+            isActive: true,
+          });
+          let lucknowTeam = await Team.findOne({ nameKey: 'lucknow' });
+          if (!lucknowTeam) {
+            lucknowTeam = await Team.create({
+              name: 'lucknow',
+              code: 'LKO',
+              department: 'sales',
+              description: 'Lucknow team',
+              status: 'ACTIVE',
+              createdBy: admin._id,
+            });
+          }
+          const manager = await User.create({
+            userId: 'USR-0002',
+            name: 'amit kumar',
+            email: 'Amityadav50800@gmail.com',
+            password: 'password123',
+            phone: '9169137366',
+            role: 'manager',
+            department: 'operations',
+            teamIds: [lucknowTeam._id],
+            status: 'ACTIVE',
+            emailVerified: true,
+            isActive: true,
+            createdBy: admin._id,
+          });
+          lucknowTeam.teamLead = manager._id;
+          await lucknowTeam.save();
+          await User.create({
+            userId: 'USR-0003',
+            name: 'sonu yadav',
+            email: 'sy690767@gmail.com',
+            password: 'password123',
+            phone: '8960625370',
+            role: 'telecaller',
+            department: 'sales',
+            teamIds: [lucknowTeam._id],
+            status: 'ACTIVE',
+            emailVerified: true,
+            isActive: true,
+            createdBy: admin._id,
+          });
+          await User.create({
+            userId: 'USR-0004',
+            name: 'sumit yadav',
+            email: 'sumityadav80050@gmail.com',
+            password: 'password123',
+            phone: '8960625370',
+            role: 'Sales Executive',
+            department: 'sales',
+            teamIds: [lucknowTeam._id],
+            status: 'ACTIVE',
+            emailVerified: true,
+            isActive: true,
+            createdBy: admin._id,
+          });
+          console.log('✅ Replaced database users with the 4 requested users');
+        }
+      } catch (migErr) {
+        console.warn('User migration warning:', migErr.message);
       }
       startServer();
     })
